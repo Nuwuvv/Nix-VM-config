@@ -12,10 +12,11 @@
      waybar.enable = false;
      dunst.enable = false;
      rofi.enable = false;
+     hyprlock.enable = false;
    };
    fonts = {
      monospace = {
-       package = pkgs.jetbrains-mono;
+       package = pkgs.nerd-fonts.jetbrains-mono;
        name = "JetBrainsMono Nerd Font Mono";
      };
      sansSerif = {

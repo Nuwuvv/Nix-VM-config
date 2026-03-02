@@ -32,7 +32,7 @@
       };
     in
     {
-      homeConfigurations."your.username.here" = home-manager.lib.homeManagerConfiguration { # Here you want to type the user name you set on configuration.nix
+      homeConfigurations."Nuuvv" = home-manager.lib.homeManagerConfiguration { # Here you want to type the user name you set on configuration.nix
         inherit pkgs;
         modules = [ 
           ./Modules/home-manager/home.nix 
@@ -40,7 +40,7 @@
         ];
       };
       nixosConfigurations = {
-       "Your.Host.Computer.Name.Here" = nixpkgs.lib.nixosSystem { #HERE you should put your host's name. If you don't whenever you type sudo nixos-rebuild switch --flake . it won't work and you will have to specify #whatever you type here at the end, which is a pain in the ass, so just put your hostname here.
+       "Nix-vm" = nixpkgs.lib.nixosSystem { #HERE you should put your host's name. If you don't whenever you type sudo nixos-rebuild switch --flake . it won't work and you will have to specify #whatever you type here at the end, which is a pain in the ass, so just put your hostname here.
           specialArgs = { inherit inputs system; };
           modules = [
           ./configuration.nix

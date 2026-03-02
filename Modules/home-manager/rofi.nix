@@ -4,7 +4,6 @@
    enable = true;
    font = "JetBrains Mono Nerd Font 10";
    modes = [ "drun" "run" ];
-   package = pkgs.rofi-wayland;
    theme = 
      let
        inherit (config.lib.formats.rasi) mkLiteral;

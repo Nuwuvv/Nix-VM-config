@@ -23,7 +23,6 @@ in
        "no_update_news" = "true";
      };
      monitor = [
-       "DP-5, preferred,0x0, 1"
      ];
      "$terminal" = "kitty -1"; # Your terminal
      "$fileManager" = "dolphin"; # Your FileManager

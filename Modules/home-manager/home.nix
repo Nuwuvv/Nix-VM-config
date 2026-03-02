@@ -1,8 +1,8 @@
 { inputs, config, pkgs, ... }:
 
 {
- home.username = "Your.Username"; #Type your Username in there again.
- home.homeDirectory = "/home/Your.Username"; #And here too xd.
+ home.username = "Nuuvv"; #Type your Username in there again.
+ home.homeDirectory = "/home/Nuuvv"; #And here too xd.
  imports = [ #This imports all our modules for home manager.
    ./hyprland.nix
    ./hyprpaper.nix

@@ -3,16 +3,14 @@
 {
   imports =
     [
-      ./Modules/hardware-configuration.nix #You probably want YOUR hardware-configuration.nix and not MINE. Name shouldn't change so you should be ok to leave this as is.
-      ./Modules/packages.nix #You want to read through this and add the packages you need and remove the ones you don't
-      inputs.home-manager.nixosModules.home-manager #This is home-manager
+      ./Modules/hardware-configuration.nix 
+      ./Modules/packages.nix 
+      inputs.home-manager.nixosModules.home-manager 
     ];
 
    nix.settings.auto-optimise-store = true;
 
    # This deletes your 10 days or older generations every week. Change this to your liking or delte the paragraph if you don't want this.
-
-   hardware.enableRedistributableFirmware = lib.mkDefault true; #Delete this line. You don't need it.
 
    nix.gc = { 
      automatic = true;
@@ -20,14 +18,6 @@
      options = "--delete-older-than 10d";
    };
  
-  # Bluetooth, if your system doesn't have or you don't want to use Bluetooth delte this, otherwise uncomment it.
-  
-  #hardware.bluetooth = {
-  #  enable = true;
-  #  powerOnBoot = false;
-  #};
-  #services.blueman.enable = true;
-
   # NH environment variable. Using NH or nixhelper will save a lot of typing, if you don't use it feel free to delete this block.
   environment.sessionVariables = {
     NH_FALKE = "/home/Nuuvv/.config/Nixos";
@@ -42,28 +32,15 @@
     };
   };
 
-  # Use the systemd-boot EFI boot loader. Uncomment the following lines if you want the systemd bootloader, Otherwise delte it. Keep in mind both boot options are for UEFI systems, if your system is not UEFI please refer to the wiki for your bootloader config.
+  # Boot loader
   
-  #boot.loader.systemd-boot.enable = true;
-  #boot.loader.efi.canTouchEfiVariables = true;
-  
-  # Use GRUB as your bootloader. This is for UEFI systems if your system isn't please refer to the wiki
-  
-  boot.loader = {
-    systemd-boot.enable = false;
-    grub = {
-      enable = true;
-      useOSProber = true;
-      device = "nodev";
-      efiSupport = true;
-    };
-    efi = {
-      canTouchEfiVariables = true;
-      efiSysMountPoint = "/boot/efi";
-    };
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/vda";
+    useOSProber = true;
   };
 
-  networking.hostName = "Your-happy-computer"; # Define your hostname. This is basically your computer's name, not your user's, call this whatever you would like :).
+  networking.hostName = "Nix-vm"; # Define your hostname. This is basically your computer's name, not your user's, call this whatever you would like :).
 
   #Network Manager, this manages your internet connection. This is for Wired internet, if you want to use wifi you need some extra stuff which is not in this config, refer to the wiki.
   
@@ -75,7 +52,7 @@
 
   # Timezone, Go here https://en.wikipedia.org/wiki/List_of_tz_database_time_zones look for the closest timezone or your timezone and paste it inside the "" below. This will automatically set your clock.
   
-  time.timeZone = "Your-timezone-here";
+  time.timeZone = "America/Buenos_Aires";
 
   # Select internationalisation properties. Here is where you tell the computer what kind of characters and keyboard you will be using, this is set for a regular american keyboar and roman letters. Refer to the wiki if you need to alter it to suit your needs.
  
@@ -111,7 +88,7 @@
 
   hardware.nvidia = {
       modesetting.enable = true;
-      open = true;
+      open = false;
       nvidiaSettings = true;
       package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
@@ -124,7 +101,7 @@
 
   # Define a user account, This is your User. please edit this and call it whatever you want
 
-   users.users.YourCuteAssName = {
+   users.users.Nuuvv= {
      isNormalUser = true;
      extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
      packages = with pkgs; [ #here you can add pkgs for your specific user, tree is added here as an example but most packages in this config are installed system wide in one of the modules.
@@ -136,17 +113,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  # Steam. If you don't need steam feel free to delete this.
-  
-   programs.steam = {
-     enable = true;
-     remotePlay.openFirewall = true; #open ports for remote play
-     dedicatedServer.openFirewall = true; #open ports for source deidacated server
-     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network game transfers
-   };
-
-   hardware.steam-hardware.enable = true;
-   hardware.xone.enable = true; # This is to make Xbox one wireless controller Dongles work on your computer, if you don't need this feel free to delete this line.
 
    xdg.portal = {
      enable = true;
@@ -165,7 +131,7 @@
      powerline-symbols
      noto-fonts
      noto-fonts-cjk-sans
-     noto-fonts-emoji
+     noto-fonts-color-emoji
      liberation_ttf
      fira-code
      fira-code-symbols
