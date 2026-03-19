@@ -34,11 +34,8 @@
 
   # Boot loader
   
-  boot.loader.grub = {
-    enable = true;
-    device = "/dev/vda";
-    useOSProber = true;
-  };
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "Nix-vm"; # Define your hostname. This is basically your computer's name, not your user's, call this whatever you would like :).
 
