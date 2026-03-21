@@ -23,6 +23,7 @@ in
        "no_update_news" = "true";
      };
      monitor = [
+       "DP-1, 3440x1440@99.98,0x0, 1" 
      ];
      "$terminal" = "kitty -1"; # Your terminal
      "$fileManager" = "dolphin"; # Your FileManager
@@ -115,10 +116,6 @@ in
        };
      };
 
-     gestures = {
-       "workspace_swipe" = "false";
-     };
-
      device = {
        name = "epic-mouse-v1";
        sensitivity = "-0.5";
@@ -194,10 +191,6 @@ in
        ", XF86AudioPause, exec, playerctl play-pause"
        ", XF86AudioPlay, exec, playerctl play-pause"
        ", XF86AudioPrev, exec, playerctl previous"
-     ];
-     windowrule = [
-       "suppressevent maximize, class:.*"
-       "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
      ];
    };
  };

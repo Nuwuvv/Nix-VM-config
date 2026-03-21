@@ -2,7 +2,8 @@
 {
  stylix = {
    enable = true;
-   image = ./Wallpapers/fantasy-house-painting-ultrawide.png;
+   image = ./Wallpapers/Night-landscape.png;
+   #targets.hyprpaper.monitor = "DP-1";
    polarity = "dark";
    opacity = {
      terminal = 0.8;

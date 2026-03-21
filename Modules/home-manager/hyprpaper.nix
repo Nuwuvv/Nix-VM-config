@@ -4,10 +4,10 @@
    enable = true;
    settings = {
      preload = [
-       "~/.config/Nixos/Modules/home-manager/Wallpapers/Positive-duck-happy4k.png"
+       "~/.config/Nixos/Modules/home-manager/Wallpapers/Night-landscape.png"
      ];
      wallpaper = [
-       "DP-5, ~/.config/Nixos/Modules/home-manager/Wallpapers/Positive-duck-happy4k.png" #monitor 1
+       "DP-1, ~/.config/Nixos/Modules/home-manager/Wallpapers/Night-landscape.png" #monitor 1
      ];
    };
  };

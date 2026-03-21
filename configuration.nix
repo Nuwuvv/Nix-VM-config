@@ -8,6 +8,18 @@
       inputs.home-manager.nixosModules.home-manager 
     ];
 
+   boot.blacklistedKernelModules = [ "nouveau" ];
+   boot.kernelParams = [
+     "nvidia-drm.modeset=1"
+     "vido-efifb:off"
+   ];
+   boot.kernelModules = [
+     "nvidia"
+     "nvidia_modeset"
+     "nvidia_drm"
+   ];
+   boot.initrd.kernelModules = [ "nvidia" ];
+   
    nix.settings.auto-optimise-store = true;
 
    # This deletes your 10 days or older generations every week. Change this to your liking or delte the paragraph if you don't want this.
@@ -20,7 +32,7 @@
  
   # NH environment variable. Using NH or nixhelper will save a lot of typing, if you don't use it feel free to delete this block.
   environment.sessionVariables = {
-    NH_FALKE = "/home/Nuuvv/.config/Nixos";
+    NH_FLAKE = "/home/Nuuvv/.config/Nixos";
   };
 
   # Home-manager
@@ -87,8 +99,10 @@
       modesetting.enable = true;
       open = false;
       nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.stable;
+      package = config.boot.kernelPackages.nvidiaPackages.production;
   };
+
+  nixpkgs.config.nvidia.acceptLicense = true;
 
   # Enable sound
     services.pipewire = {
