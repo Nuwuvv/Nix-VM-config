@@ -24,5 +24,19 @@
    spotify
    nh
    ffmpeg #This is needed for fastfetch.
+   keepassxc
+   unzip
+   #Cybersecurity-packages
+   openvpn
+   nmap
+   inetutils
+   wordlists
+   smtp-user-enum
+   curl
+   openssl
+   net-snmp
+   mysql84
  ];
+ boot.supportedFilesystems = [ "nfs" ];
+ services.rpcbind.enable = true;
 }

@@ -8,18 +8,19 @@
       inputs.home-manager.nixosModules.home-manager 
     ];
 
-   boot.blacklistedKernelModules = [ "nouveau" ];
-   boot.kernelParams = [
-     "nvidia-drm.modeset=1"
-     "vido-efifb:off"
-   ];
-   boot.kernelModules = [
-     "nvidia"
-     "nvidia_modeset"
-     "nvidia_drm"
-   ];
-   boot.initrd.kernelModules = [ "nvidia" ];
-   
+   #boot.kernelPackages = pkgs.linuxPackages_latest;
+   #boot.blacklistedKernelModules = [ "nouveau" ];
+   #boot.kernelParams = [
+   #  "nvidia-drm.modeset=1"
+   #  "vido-efifb:off"
+   #];
+   #boot.kernelModules = [
+   #  "nvidia"
+   #  "nvidia_modeset"
+   #  "nvidia_drm"
+   #];
+   #boot.initrd.kernelModules = [ "nvidia" ];
+      
    nix.settings.auto-optimise-store = true;
 
    # This deletes your 10 days or older generations every week. Change this to your liking or delte the paragraph if you don't want this.
@@ -97,9 +98,11 @@
 
   hardware.nvidia = {
       modesetting.enable = true;
+      powerManagement.enable = false;
+      powerManagement.finegrained = false;
       open = false;
       nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.production;
+      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   };
 
   nixpkgs.config.nvidia.acceptLicense = true;
