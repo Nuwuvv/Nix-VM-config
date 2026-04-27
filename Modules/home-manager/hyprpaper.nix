@@ -4,10 +4,10 @@
    enable = true;
    settings = {
      preload = [
-       "~/.config/Nixos/Modules/home-manager/Wallpapers/Night-landscape.png"
+       "~/.config/Nixos/Modules/home-manager/Wallpapers/bike-ride-vaporwave-ultrawide.jpg"
      ];
      wallpaper = [
-       "DP-1, ~/.config/Nixos/Modules/home-manager/Wallpapers/Night-landscape.png" #monitor 1
+       "DP-1, ~/.config/Nixos/Modules/home-manager/Wallpapers/bike-ride-vaporwave-ultrawide.jpg" #monitor 1
      ];
    };
  };

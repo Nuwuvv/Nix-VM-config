@@ -36,6 +36,9 @@
     NH_FLAKE = "/home/Nuuvv/.config/Nixos";
   };
 
+  #start SSH agent
+  programs.ssh.startAgent = true;
+
   # Home-manager
 
   home-manager = {

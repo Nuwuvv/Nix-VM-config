@@ -2,7 +2,7 @@
 {
  stylix = {
    enable = true;
-   image = ./Wallpapers/Night-landscape.png;
+   image = ./Wallpapers/bike-ride-vaporwave-ultrawide.jpg;
    #targets.hyprpaper.monitor = "DP-1";
    polarity = "dark";
    opacity = {
