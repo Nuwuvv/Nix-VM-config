@@ -110,7 +110,7 @@
   # Enable sound
     services.pipewire = {
       enable = true;
-      pulse.enable =true;
+ #     pulse.enable =true;
     };
 
   # Define a user account, This is your User. please edit this and call it whatever you want
